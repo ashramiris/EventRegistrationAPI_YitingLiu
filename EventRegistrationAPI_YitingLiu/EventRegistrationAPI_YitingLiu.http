@@ -1,0 +1,6 @@
+@EventRegistrationAPI_YitingLiu_HostAddress = http://localhost:5127
+
+GET {{EventRegistrationAPI_YitingLiu_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
