@@ -1,0 +1,24 @@
+using System.ComponentModel.DataAnnotations;
+using EventRegistrationAPI_YitingLiu.Validation;
+
+namespace EventRegistrationAPI_YitingLiu.DTOs
+{
+    /// <summary>
+    /// Input DTO for creating a new campus event with validation rules.
+    /// </summary>
+    public class CreateEventDto
+    {
+        [Required(ErrorMessage = "Event title is required.")]
+        [StringLength(100, ErrorMessage = "Event title cannot exceed 100 characters.")]
+        public string Title { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Event location is required.")]
+        public string Location { get; set; } = string.Empty;
+
+        [FutureDate(ErrorMessage = "Event date must be in the future.")]
+        public DateTime EventDate { get; set; }
+
+        [Range(1, 500, ErrorMessage = "Capacity must be between 1 and 500.")]
+        public int Capacity { get; set; }
+    }
+}

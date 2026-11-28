@@ -9,5 +9,6 @@ namespace EventRegistrationAPI_YitingLiu.Services
     {
         Task<IEnumerable<EventDto>> GetAllEventsAsync();
         Task<EventDto?> GetEventByIdAsync(int id);
+        Task<EventDto> CreateEventAsync(CreateEventDto dto);
     }
 }
