@@ -1,4 +1,5 @@
 using EventRegistrationAPI_YitingLiu.Data;
+using EventRegistrationAPI_YitingLiu.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +13,8 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IEventService, EventService>();
 
 var app = builder.Build();
 
